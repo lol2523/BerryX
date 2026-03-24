@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berry X | طعم التوت الحقيقي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --blueberry-dark: #1a253a;
+      --blueberry-light: #2c3e50;
+      --strawberry-red: #e74c3c;
+      --strawberry-hover: #c0392b;
+      --raspberry-pink: #ff6b81;
+      --fresh-green: #27ae60;
+      --cream-bg: #fdfbf7;
+      --white: #ffffff;
+      --text-gray: #555555;
+      --border-radius: 12px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --transition: all 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--blueberry-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    header {
+      background-color: var(--white);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 1rem 5%;
+    }
+
+    nav.main-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--blueberry-dark);
+      white-space: nowrap;
+    }
+
+    .logo span { color: var(--strawberry-red); }
+
+    .tabs-nav {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tab-link {
+      background: transparent;
+      border: none;
+      color: var(--blueberry-light);
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+
+    .tab-link:hover,
+    .tab-link.active {
+      background: rgba(231, 76, 60, 0.1);
+      color: var(--strawberry-red);
+    }
+
+    .nav-cta {
+      background: var(--blueberry-dark);
+      color: var(--white);
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover { background: var(--strawberry-red); }
+
+    .page-tab {
+      display: none;
+      min-height: calc(100vh - 90px);
+    }
+
+    .page-tab.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .hero {
+      min-height: 90vh;
+      background: linear-gradient(rgba(26, 37, 58, 0.6), rgba(26, 37, 58, 0.6)), url('https://images.unsplash.com/photo-1498557850523-fd3d118b962e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      padding: 2rem 1rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      font-weight: 900;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      font-weight: 300;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 1rem 2.3rem;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-block;
+      font-size: 1.05rem;
+      border: none;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .btn-primary {
+      background-color: var(--strawberry-red);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--strawberry-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+      margin-right: 1rem;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--white);
+      color: var(--blueberry-dark);
+    }
+
+    .features,
+    .farm-section,
+    .about-section,
+    .tourism-section {
+      padding: 5rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color: var(--blueberry-dark);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--raspberry-pink);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    .features-grid,
+    .product-grid,
+    .retail-grid,
+    .contact-cards,
+    .stats-grid,
+    .tourism-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card,
+    .product-card,
+    .retail-item,
+    .contact-card,
+    .stat-card,
+    .tourism-card {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-card,
+    .contact-card,
+    .stat-card,
+    .tourism-card {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .feature-card:hover,
+    .product-card:hover,
+    .retail-item:hover,
+    .tourism-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .feature-icon,
+    .tourism-icon {
+      font-size: 3rem;
+      color: var(--raspberry-pink);
+      margin-bottom: 1rem;
+    }
+
+    .products {
+      background-color: #fff5f5;
+      padding: 5rem 5%;
+    }
+
+    .products .product-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      overflow: hidden;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .product-img {
+      height: 240px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .product-info p {
+      color: #777;
+      margin: 0.8rem 0 1rem;
+    }
+
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--strawberry-red);
+      margin-bottom: 1rem;
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--fresh-green);
+      color: var(--white);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .farm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .farm-text h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--blueberry-dark);
+    }
+
+    .farm-text p {
+      color: var(--text-gray);
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .farm-points li {
+      margin-bottom: 0.75rem;
+      color: var(--blueberry-light);
+      font-weight: 600;
+    }
+
+    .farm-img {
+      width: 100%;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      min-height: 380px;
+      object-fit: cover;
+    }
+
+    .shop-section {
+      background-color: var(--blueberry-dark);
+      color: var(--white);
+      padding: 5rem 5%;
+    }
+
+    .shop-section .section-title { color: var(--white); }
+
+    .shop-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .shop-tab-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      padding: 1rem 2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .shop-tab-btn.active,
+    .shop-tab-btn:hover {
+      background: var(--strawberry-red);
+      border-color: var(--strawberry-red);
+    }
+
+    .shop-interface {
+      display: none;
+      background: var(--white);
+      color: var(--blueberry-dark);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      animation: fadeIn 0.4s ease;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .shop-interface.active { display: block; }
+
+    .retail-item {
+      border: 1px solid #eee;
+      padding: 1rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .retail-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 1rem 0;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      background: white;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--blueberry-dark);
+    }
+
+    .qty-value {
+      min-width: 28px;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    .price-display {
+      font-weight: 900;
+      color: var(--strawberry-red);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .wholesale-form {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+    }
+
+    .payment-methods {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .payment-card {
+      flex: 1;
+      min-width: 140px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .payment-card:hover,
+    .payment-card.active {
+      border-color: var(--raspberry-pink);
+      background: #fff0f3;
+    }
+
+    .payment-card i {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--blueberry-dark);
+    }
+
+    .about-content h2,
+    .tourism-section h3 {
+      color: var(--blueberry-dark);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-content p,
+    .tourism-section p {
+      margin-bottom: 1.25rem;
+      color: var(--text-gray);
+      font-size: 1.08rem;
+    }
+
+    .stats-grid {
+      margin-top: 2rem;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--strawberry-red);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .tourism-cards { margin-top: 2rem; }
+
+    .tourism-card h4 { margin-bottom: 0.7rem; }
+
+    footer {
+      background-color: var(--blueberry-dark);
+      color: var(--white);
+      padding: 4rem 5% 1rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 1.5rem;
+      color: var(--raspberry-pink);
+    }
+
+    .footer-col ul li { margin-bottom: 0.8rem; }
+    .footer-col ul li a:hover { color: var(--raspberry-pink); }
+
+    .social-icons a {
+      font-size: 1.5rem;
+      margin-left: 1rem;
+      transition: var(--transition);
+    }
+
+    .social-icons a:hover { color: var(--raspberry-pink); }
+
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      nav.main-nav { flex-direction: column; }
+      .farm-grid,
+      .wholesale-form { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2.4rem; }
+      .btn-secondary {
+        margin: 1rem 0 0;
+        display: block;
+        width: 100%;
+      }
+      .tabs-nav { width: 100%; }
+      .tab-link { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="main-nav">
+      <div class="logo">Berry <span>X</span></div>
+
+      <div class="tabs-nav" role="tablist" aria-label="التنقل الرئيسي">
+        <button class="tab-link active" role="tab" aria-selected="true" data-tab="home">الرئيسية</button>
+        <button class="tab-link" role="tab" aria-selected="false" data-tab="shop">المتجر</button>
+        <button class="tab-link" role="tab" aria-selected="false" data-tab="about">من نحن</button>
+      </div>
+
+      <button class="nav-cta" onclick="openMainTab('shop')">اطلب الآن</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page-tab active" role="tabpanel">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>Berry X — طعم التوت الحقيقي، طازج كما يجب أن يكون</h1>
+          <p>في Berry X نؤمن أن الجودة تبدأ من الأرض وتنتهي عند عميل يعرف قيمة الطعم النقي. نحن لا نقدم مجرد توت، بل نقدم تجربة فاكهة طازجة مختارة بعناية، بمذاق غني، وجودة ثابتة.</p>
+          <div style="margin-top: 2rem;">
+            <button class="btn-primary" onclick="openMainTab('shop')">اكتشف منتجاتنا</button>
+            <button class="btn-secondary" onclick="openMainTab('about')">اعرف أكثر عننا</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="features">
+        <h2 class="section-title">لماذا Berry X مختلفة؟</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="fas fa-leaf feature-icon"></i>
+            <h3>طازج من المزرعة</h3>
+            <p>نختار أفضل المحاصيل يومياً لضمان وصول ثمارك إليك بقمة النضارة والطعم.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-check-circle feature-icon"></i>
+            <h3>جودة لا مثيل لها</h3>
+            <p>معايير صارمة للفرز والتغليف. كل حبة توت يتم فحصها بعناية قبل الوصول إليك.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-heart feature-icon"></i>
+            <h3>طبيعي 100%</h3>
+            <p>بدون إضافات وبدون مواد حافظة. فقط الطعم الحقيقي في أنقى صورة.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="products">
+        <h2 class="section-title">منتجاتنا المختارة</h2>
+        <div class="product-grid">
+          <div class="product-card">
+            <span class="product-tag">الأكثر مبيعاً</span>
+            <img src="https://images.unsplash.com/photo-1498557850523-fd3d118b962e?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="توت أزرق طازج" class="product-img">
+            <div class="product-info">
+              <h3>توت أزرق طازج</h3>
+              <p>غني بمضادات الأكسدة، مناسب للإفطار والحلويات والسموثي.</p>
+              <div class="product-price">180 جنيه / 500 جم</div>
+              <button class="btn-primary" onclick="openMainTab('shop'); switchShopTab('retail');">اطلب الآن</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <span class="product-tag">جديد</span>
+            <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="فراولة طازجة" class="product-img">
+            <div class="product-info">
+              <h3>فراولة طازجة ممتازة</h3>
+              <p>حلوة وممتلئة بالعصارة، مثالية للأسر والمطاعم والمخابز.</p>
+              <div class="product-price">95 جنيه / 500 جم</div>
+              <button class="btn-primary" onclick="openMainTab('shop'); switchShopTab('retail');">اطلب الآن</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="رازبيري طازج" class="product-img">
+            <div class="product-info">
+              <h3>رازبيري أحمر</h3>
+              <p>مذاق متوازن بين الحلاوة والانتعاش، مناسب للتقديم الراقي.</p>
+              <div class="product-price">210 جنيه / 400 جم</div>
+              <button class="btn-primary" onclick="openMainTab('shop'); switchShopTab('retail');">اطلب الآن</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1563746098251-d35aef196e83?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="بلاك بيري" class="product-img">
+            <div class="product-info">
+              <h3>بلاك بيري فاخر</h3>
+              <p>حبوب كبيرة ونكهة قوية لعشاق الفاكهة المميزة.</p>
+              <div class="product-price">240 جنيه / 400 جم</div>
+              <button class="btn-primary" onclick="openMainTab('shop'); switchShopTab('retail');">اطلب الآن</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <span class="product-tag">عرض</span>
+            <img src="https://images.unsplash.com/photo-1471943311424-646960669fbc?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="تشكيلة توت" class="product-img">
+            <div class="product-info">
+              <h3>بوكس مشكل بريميوم</h3>
+              <p>تشكيلة من التوت الأزرق والفراولة والرازبيري والبلاك بيري.</p>
+              <div class="product-price">320 جنيه / بوكس</div>
+              <button class="btn-primary" onclick="openMainTab('shop'); switchShopTab('retail');">اطلب الآن</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="توت للتوريدات" class="product-img">
+            <div class="product-info">
+              <h3>عبوات توريد للمقاهي</h3>
+              <p>عبوات اقتصادية مخصصة للكافيهات والفنادق والمطابخ المركزية.</p>
+              <div class="product-price">حسب الكمية</div>
+              <button class="btn-primary" onclick="openMainTab('shop'); switchShopTab('wholesale');">اطلب جملة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="farm-section">
+        <div class="farm-grid">
+          <div class="farm-text">
+            <h2>وعدنا لك: نضارة يمكنك تذوقها</h2>
+            <p>نعمل مع موردين ومزارع موثوقة لضمان سلسلة تبريد وتغليف دقيقة تحافظ على الجودة من الحصاد وحتى التسليم.</p>
+            <p>نخدم الأفراد والمتاجر والمطاعم والكافيهات بحلول مرنة، سواء لطلبات التجزئة أو التوريد المستمر.</p>
+            <ul class="farm-points">
+              <li><i class="fas fa-check"></i> تغليف عملي وآمن للتوصيل</li>
+              <li><i class="fas fa-check"></i> فرز يومي واختيار يدوي</li>
+              <li><i class="fas fa-check"></i> أسعار خاصة للعقود والتوريد</li>
+            </ul>
+          </div>
+          <div>
+            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="مزرعة فواكه طازجة" class="farm-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="page-tab" role="tabpanel">
+      <div class="shop-section">
+        <h2 class="section-title">المتجر</h2>
+        <div class="shop-tabs">
+          <button class="shop-tab-btn active" data-shop-tab="retail">شراء أفراد</button>
+          <button class="shop-tab-btn" data-shop-tab="wholesale">طلبات جملة</button>
+        </div>
+
+        <div id="retail" class="shop-interface active">
+          <div class="retail-grid">
+            <div class="retail-item">
+              <img src="https://images.unsplash.com/photo-1498557850523-fd3d118b962e?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="توت أزرق">
+              <h3>توت أزرق 500 جم</h3>
+              <p>مناسب للفطور والزبادي والسموثي.</p>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                <span class="qty-value">1</span>
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+              <div class="price-display">180 جنيه</div>
+              <button class="btn-primary">أضف للسلة</button>
+            </div>
+
+            <div class="retail-item">
+              <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="فراولة">
+              <h3>فراولة 500 جم</h3>
+              <p>طازجة ومختارة يومياً.</p>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                <span class="qty-value">1</span>
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+              <div class="price-display">95 جنيه</div>
+              <button class="btn-primary">أضف للسلة</button>
+            </div>
+
+            <div class="retail-item">
+              <img src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="رازبيري">
+              <h3>رازبيري 400 جم</h3>
+              <p>مثالي للتزيين والحلويات.</p>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                <span class="qty-value">1</span>
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+              <div class="price-display">210 جنيه</div>
+              <button class="btn-primary">أضف للسلة</button>
+            </div>
+
+            <div class="retail-item">
+              <img src="https://images.unsplash.com/photo-1563746098251-d35aef196e83?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="بلاك بيري">
+              <h3>بلاك بيري 400 جم</h3>
+              <p>طعم قوي وقوام ممتاز.</p>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                <span class="qty-value">1</span>
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+              <div class="price-display">240 جنيه</div>
+              <button class="btn-primary">أضف للسلة</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="wholesale" class="shop-interface">
+          <form class="wholesale-form">
+            <div class="form-group">
+              <label for="company">اسم الشركة / النشاط</label>
+              <input id="company" type="text" placeholder="مثال: فندق أو كافيه أو مطعم">
+            </div>
+            <div class="form-group">
+              <label for="name">اسم المسؤول</label>
+              <input id="name" type="text" placeholder="الاسم الكامل">
+            </div>
+            <div class="form-group">
+              <label for="phone">رقم الهاتف</label>
+              <input id="phone" type="tel" placeholder="01xxxxxxxxx">
+            </div>
+            <div class="form-group">
+              <label for="email">البريد الإلكتروني</label>
+              <input id="email" type="email" placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+              <label for="product">المنتج المطلوب</label>
+              <select id="product">
+                <option>توت أزرق</option>
+                <option>فراولة</option>
+                <option>رازبيري</option>
+                <option>بلاك بيري</option>
+                <option>تشكيلة مختلطة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="quantity">الكمية المتوقعة شهرياً</label>
+              <input id="quantity" type="text" placeholder="مثال: 50 كجم">
+            </div>
+            <div class="form-group full-width">
+              <label for="notes">تفاصيل إضافية</label>
+              <textarea id="notes" rows="5" placeholder="اذكر مواعيد التوريد، المدينة، ونوع التغليف المطلوب"></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label>طريقة الدفع المفضلة</label>
+              <div class="payment-methods">
+                <div class="payment-card active" onclick="selectPayment(this)">
+                  <i class="fa-solid fa-money-bill-wave"></i>
+                  <div>نقدي</div>
+                </div>
+                <div class="payment-card" onclick="selectPayment(this)">
+                  <i class="fa-solid fa-building-columns"></i>
+                  <div>تحويل بنكي</div>
+                </div>
+                <div class="payment-card" onclick="selectPayment(this)">
+                  <i class="fa-solid fa-credit-card"></i>
+                  <div>بطاقة</div>
+                </div>
+              </div>
+            </div>
+            <div class="form-group full-width" style="text-align:center; margin-top: 1rem;">
+              <button type="button" class="btn-primary">إرسال طلب التسعير</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="page-tab" role="tabpanel">
+      <div class="about-section">
+        <h2 class="section-title">من نحن</h2>
+        <div class="about-content">
+          <p>Berry X علامة تجارية متخصصة في تقديم التوت الطازج عالي الجودة للأفراد والشركات. نركز على النكهة الحقيقية، الانتقاء الدقيق، والتوريد الموثوق.</p>
+          <p>نبني تجربتنا على ثلاث قيم أساسية: الجودة، الثبات، والاهتمام بالتفاصيل. لذلك نحرص على اختيار المورد المناسب، والتغليف المناسب، وطريقة التوصيل المناسبة.</p>
+
+          <h2>رؤيتنا</h2>
+          <p>أن نصبح الاسم الأول في سوق التوت الطازج في مصر والمنطقة، من خلال تقديم منتج موثوق وتجربة شراء سهلة واحترافية.</p>
+
+          <h2>توسع وفرص استثمارية</h2>
+          <p>ندرس التوسع في المشروعات المرتبطة بالسياحة والضيافة، خاصة في المناطق التي تشهد نمواً مثل جنوب سيناء، لتقديم حلول فندقية وغذائية متميزة تعتمد على الجودة والهوية المحلية.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-number">+6</span>
+            <p>منتجات أساسية متنوعة</p>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">24/7</span>
+            <p>استقبال طلبات ومتابعة العملاء</p>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">B2C / B2B</span>
+            <p>حلول للأفراد والجملة</p>
+          </div>
+        </div>
+
+        <div class="tourism-section">
+          <h2 class="section-title">فرصة سياحية في جنوب سيناء</h2>
+          <p>نحن مهتمون بدراسة إنشاء منتجع سياحي في محافظة جنوب سيناء، لما تتمتع به من طبيعة استثنائية ومكانة قوية في قطاع السياحة المصري.</p>
+
+          <div class="tourism-cards">
+            <div class="tourism-card">
+              <i class="fas fa-users tourism-icon"></i>
+              <h4>السكان</h4>
+              <p>جنوب سيناء من أقل المحافظات كثافة سكانية، مع تركز حضري في الطور وشرم الشيخ ودهب ونويبع، إلى جانب وجود القبائل البدوية ذات التراث المميز.</p>
+            </div>
+            <div class="tourism-card">
+              <i class="fas fa-plane-departure tourism-icon"></i>
+              <h4>أهمية السياحة</h4>
+              <p>السياحة أحد أهم محركات الاقتصاد المحلي، بفضل الشواطئ والشعاب المرجانية والمقومات الدينية والتاريخية الفريدة.</p>
+            </div>
+            <div class="tourism-card">
+              <i class="fas fa-map-location-dot tourism-icon"></i>
+              <h4>أبرز المقاصد</h4>
+              <p>شرم الشيخ، دهب، سانت كاترين، رأس محمد، وجبل موسى من أهم الوجهات التي تمنح المنطقة جاذبية مستمرة للاستثمار السياحي.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-cards">
+          <div class="contact-card">
+            <i class="fas fa-phone"></i>
+            <h3>اتصل بنا</h3>
+            <p>01110733443</p>
+          </div>
+          <div class="contact-card">
+            <i class="fas fa-envelope"></i>
+            <h3>راسلنا</h3>
+            <p>info@Berryx.com</p>
+          </div>
+          <div class="contact-card">
+            <i class="fas fa-location-dot"></i>
+            <h3>موقعنا</h3>
+            <p>القاهرة، مصر</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3>Berry X</h3>
+        <p>فاكهة طازجة، جودة موثوقة، وتجربة شراء أسهل للأفراد والشركات.</p>
+      </div>
+      <div class="footer-col">
+        <h3>روابط سريعة</h3>
+        <ul>
+          <li><a href="#" onclick="openMainTab('home')">الرئيسية</a></li>
+          <li><a href="#" onclick="openMainTab('shop')">المتجر</a></li>
+          <li><a href="#" onclick="openMainTab('about')">من نحن</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>تواصل معنا</h3>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Berry X. جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <script>
+    const mainTabs = document.querySelectorAll('.tab-link');
+    const mainSections = document.querySelectorAll('.page-tab');
+    const shopTabs = document.querySelectorAll('.shop-tab-btn');
+    const shopInterfaces = document.querySelectorAll('.shop-interface');
+
+    function openMainTab(tabId) {
+      mainSections.forEach(section => {
+        section.classList.toggle('active', section.id === tabId);
+      });
+
+      mainTabs.forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    mainTabs.forEach(btn => {
+      btn.addEventListener('click', () => openMainTab(btn.dataset.tab));
+    });
+
+    function switchShopTab(tabId) {
+      shopInterfaces.forEach(box => {
+        box.classList.toggle('active', box.id === tabId);
+      });
+
+      shopTabs.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.shopTab === tabId);
+      });
+    }
+
+    shopTabs.forEach(btn => {
+      btn.addEventListener('click', () => switchShopTab(btn.dataset.shopTab));
+    });
+
+    function changeQty(button, delta) {
+      const valueEl = button.parentElement.querySelector('.qty-value');
+      let current = parseInt(valueEl.textContent, 10) || 1;
+      current = Math.max(1, current + delta);
+      valueEl.textContent = current;
+    }
+
+    function selectPayment(card) {
+      document.querySelectorAll('.payment-card').forEach(item => item.classList.remove('active'));
+      card.classList.add('active');
+    }
+  </script>
+</body>
+</html>
